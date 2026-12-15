@@ -24,5 +24,3 @@ Windows 10/11, macOS 26+ (Apple silicon) and Linux (X11, GNOME and KDE Plasma 6 
 - **Licence, payment or refund:** write to support@zonewarden.fr. Never post a licence key, an order number or payment
   details in an issue: issues are public.
 - **Security vulnerability:** see [SECURITY.md](SECURITY.md).
-
-The website and the user guide have their own repository, [ZoneWarden-Website](https://github.com/pfh59/ZoneWarden-Website).
