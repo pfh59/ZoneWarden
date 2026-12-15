@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://www.zonewarden.fr/docs
+    about: Install, zones, rules, platform setup and troubleshooting.
+  - name: Licence or purchase
+    url: https://www.zonewarden.fr/docs/help/troubleshooting#contact
+    about: Write to support@zonewarden.fr about a payment, a refund or a licence key. Please keep them out of public issues.

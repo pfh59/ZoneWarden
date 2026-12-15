@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest an idea to improve ZoneWarden
+labels: [enhancement, needs-triage]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to improve ZoneWarden?
+        Please search the existing issues first.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Describe your idea in a few simple sentences.
+      placeholder: e.g. Switch profile automatically when a monitor is connected
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Why is it useful? What do you do today instead?
+      placeholder: e.g. I switch profile by hand every time I dock my laptop
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Example (optional)
+      description: Your displays, your zones, and the apps involved.
+      placeholder: e.g. Laptop alone → "Mobile" profile; docked to a 49-inch monitor → "Desk" profile with 3 zones
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References (optional)
+      description: Links, screenshots, or similar features in other tools.

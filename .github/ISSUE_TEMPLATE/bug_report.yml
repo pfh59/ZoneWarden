@@ -1,0 +1,109 @@
+name: Bug report
+description: Report something in ZoneWarden that does not work as expected
+labels: [bug, needs-triage]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+        Before you start, check [Troubleshooting](https://www.zonewarden.fr/docs/help/troubleshooting) and search the existing issues.
+
+  - type: textarea
+    id: bug
+    attributes:
+      label: What happened?
+      description: Describe the problem clearly and concisely.
+      placeholder: e.g. Maximizing a Firefox window fills the whole monitor instead of the "Left" zone.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a zone "Left" on the left half of the main monitor
+        2. Add a rule: process name Equals firefox
+        3. Maximize a Firefox window
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: e.g. The window fills the "Left" zone.
+
+  - type: input
+    id: version
+    attributes:
+      label: ZoneWarden version
+      description: Shown in Settings.
+      placeholder: e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Edition
+      options:
+        - Steam (full version)
+        - Steam (demo)
+        - Direct download
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - macOS
+        - Linux, X11 session
+        - Linux, GNOME on Wayland
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: os-details
+    attributes:
+      label: System details (optional)
+      description: OS version, desktop environment or window manager.
+      placeholder: e.g. macOS 26.1, or Ubuntu 26.04 with GNOME 50
+
+  - type: textarea
+    id: displays
+    attributes:
+      label: Displays (optional)
+      description: Number of monitors, resolution, scaling and arrangement.
+      placeholder: e.g. One 5120×1440 monitor at 100 %, and a 2560×1440 laptop screen at 150 % on its left
+
+  - type: textarea
+    id: profile
+    attributes:
+      label: Zones and rules (optional)
+      description: |
+        The relevant part of your profile file, in the `profiles` folder next to `config.json`
+        (see [Configuration files](https://www.zonewarden.fr/docs/help/troubleshooting#configuration-files)).
+      render: json
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs (optional)
+      description: |
+        Log folder: Windows `%LOCALAPPDATA%\ZoneWarden\logs`, macOS `~/Library/Application Support/ZoneWarden/logs`, Linux `~/.config/ZoneWarden/logs`.
+        Logs stay on your machine until you post them. Window titles are only written at the Debug level.
+        **Read the lines before posting them and remove anything you do not want to share.**
+      render: shell
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Drag and drop screenshots or a short screen recording here.
