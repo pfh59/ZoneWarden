@@ -3,7 +3,7 @@
 [![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)](https://github.com/pfh59/ZoneWarden/releases)
 [![macOS 26+](https://img.shields.io/badge/macOS-26%2B%20Apple%20silicon-000000?logo=apple&logoColor=white)](https://github.com/pfh59/ZoneWarden/releases)
 [![Linux](https://img.shields.io/badge/Linux-X11%20%7C%20GNOME%20%7C%20KDE%20Plasma%206-FCC624?logo=linux&logoColor=black)](https://github.com/pfh59/ZoneWarden/releases)
-[![Licence: proprietary](https://img.shields.io/badge/licence-proprietary-red)](#zonewarden)
+[![Licence: proprietary](https://img.shields.io/badge/licence-proprietary-red)](LICENSE.md)
 [![Website](https://img.shields.io/badge/website-zonewarden.fr-2ea44f)](https://www.zonewarden.fr)
 [![Website status](https://img.shields.io/website?url=https%3A%2F%2Fwww.zonewarden.fr&label=site&up_message=up&down_message=down)](https://www.zonewarden.fr)
 [![Documentation](https://img.shields.io/badge/docs-zonewarden.fr%2Fdocs-blue)](https://www.zonewarden.fr/docs)
