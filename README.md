@@ -12,8 +12,8 @@
 [![Downloads](https://img.shields.io/github/downloads/pfh59/ZoneWarden/total)](https://github.com/pfh59/ZoneWarden/releases)
 [![Open issues](https://img.shields.io/github/issues/pfh59/ZoneWarden)](https://github.com/pfh59/ZoneWarden/issues)
 
-ZoneWarden splits your desktop into **zones**: rectangles that behave like separate monitors. Windows that open, move or
-are maximized in a zone stay in it. Maximize fills the zone, a window dragged out snaps back, dialogs are centered, and
+ZoneWarden is a cross-platform window manager for Windows, macOS and Linux. It splits your desktop into **zones**:
+rectangles that behave like separate monitors. Windows that open, move or are maximized in a zone stay in it. Maximize fills the zone, a window dragged out snaps back, dialogs are centered, and
 contiguous zones can be spanned like adjacent screens.
 
 Windows 10/11, macOS 26+ (Apple silicon) and Linux (X11, GNOME and KDE Plasma 6 on Wayland).
