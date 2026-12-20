@@ -38,7 +38,9 @@ allow the publisher to use them to fix and improve ZoneWarden.
 
 ZoneWarden includes open-source components, such as the .NET runtime and Avalonia. They remain under their own licences
 (MIT, BSD, Apache 2.0 or SIL Open Font License, for example), and nothing in the ZoneWarden licence restricts the
-rights those licences give you. For the list of these components and their licence notices, write to
+rights those licences give you. Their list and their licence notices are in the `THIRD-PARTY-NOTICES.txt` file installed
+next to ZoneWarden: in its installation folder on Windows, in `ZoneWarden.app/Contents/MacOS` on macOS and in
+`/opt/zonewarden` on Linux. For a version released without this file, write to
 [support@zonewarden.fr](mailto:support@zonewarden.fr).
 
 ## Trademarks
