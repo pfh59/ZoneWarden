@@ -15,7 +15,7 @@ investigate and release a fix.
 
 ## What to expect
 
-- We aim to acknowledge your report within **2 business days**.
+- We aim to acknowledge your report within **5 business days**.
 - We aim to confirm whether we consider it a vulnerability within **10 business days**.
 - We will keep you informed of progress and coordinate the disclosure date with you.
 - The fix is announced in the release notes once it is available. We credit you unless you ask us not to.
