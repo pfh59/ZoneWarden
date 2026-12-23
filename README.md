@@ -35,4 +35,4 @@ Windows 10/11, macOS 26+ (Apple silicon) and Linux (X11, GNOME and KDE Plasma 6 
 - **Documentation:** https://www.zonewarden.fr/docs
 - **Licence, payment or refund:** write to support@zonewarden.fr. Never post a licence key, an order number or payment
   details in an issue: issues are public.
-- **Security vulnerability:** see [SECURITY.md](SECURITY.md).
+- **Security vulnerability, or how to check a download:** see [SECURITY.md](SECURITY.md).
