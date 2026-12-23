@@ -1,0 +1,75 @@
+name: Attest installers
+
+# Signs each installer of a published release with its SBOM, so that customers can check a download (SECURITY.md).
+# The installers are built in the private source repository: this is an SBOM attestation, not a build provenance.
+
+on:
+  release:
+    types: [published]
+  # To run again for a release that is already published.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, for example v1.2.3
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: attest-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  attest:
+    name: Attest (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ['*-win-x64-setup.exe', '*-win-arm64-setup.exe', '*-osx-arm64.dmg', '*_amd64.deb']
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      PACKAGE: ${{ matrix.package }}
+
+    steps:
+      - name: Download the installer and its SBOM
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ ! $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Not a release tag (v1.2.3 or v1.2.3-beta.1)"
+            exit 1
+          fi
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "$PACKAGE" --pattern "$PACKAGE.cdx.json" --pattern SHA256SUMS
+          cd dist
+          installer=$(compgen -G "$PACKAGE" || true)
+          if [[ ! -f $installer || ! -f $installer.cdx.json || ! -f SHA256SUMS ]]; then
+            echo "::error::$TAG needs one $PACKAGE, its .cdx.json and SHA256SUMS"
+            exit 1
+          fi
+          echo "installer=$installer" >> "$GITHUB_OUTPUT"
+
+      - name: Check the installer against SHA256SUMS and its SBOM
+        working-directory: dist
+        env:
+          INSTALLER: ${{ steps.files.outputs.installer }}
+        run: |
+          for file in "$INSTALLER" "$INSTALLER.cdx.json"; do
+            awk -v file="$file" '$2 == file || $2 == "*" file' SHA256SUMS | grep . | sha256sum --check --strict
+          done
+          digest=$(sha256sum "$INSTALLER" | cut -d ' ' -f 1)
+          jq --exit-status --arg digest "$digest" --arg version "${TAG#v}" \
+            '.metadata.component | .version == $version and .hashes[0].content == $digest' "$INSTALLER.cdx.json"
+
+      - name: Attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/${{ steps.files.outputs.installer }}
+          sbom-path: dist/${{ steps.files.outputs.installer }}.cdx.json

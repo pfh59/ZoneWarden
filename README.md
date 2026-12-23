@@ -56,7 +56,8 @@ Bug reports and feature requests are welcome. Pull requests are not accepted. Pl
 
 ## 🔒 Security
 
-Do not report a security vulnerability in a public issue. See the [security policy](SECURITY.md).
+Do not report a security vulnerability in a public issue. See the [security policy](SECURITY.md), which also explains how
+to [check a download](SECURITY.md#checking-a-download).
 
 ## 📄 Licence
 
