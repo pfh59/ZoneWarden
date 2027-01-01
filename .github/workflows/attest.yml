@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: ['*-win-x64-setup.exe', '*-win-arm64-setup.exe', '*-osx-arm64.dmg', '*_amd64.deb']
+        package: ['*-win-x64-setup.exe', '*-win-arm64-setup.exe', '*-osx-arm64.dmg', '*_amd64.deb', '*_arm64.deb']
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
       PACKAGE: ${{ matrix.package }}
