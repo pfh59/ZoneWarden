@@ -27,7 +27,8 @@ ZoneWarden does not operate a bug bounty programme.
 Security fixes are delivered in a new release of the current major version, free of charge for licence holders. To get a
 fix, update to the latest release.
 
-ZoneWarden 1.x receives security fixes until **December 2031** at least.
+ZoneWarden 1.x receives security fixes until **December 2031** at least. See
+[Supported versions](https://www.zonewarden.fr/docs/help/versions) for the status of each release.
 
 ## Checking a download
 
